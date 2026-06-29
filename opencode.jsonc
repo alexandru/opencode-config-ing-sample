@@ -1,0 +1,51 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": true,
+  "default_agent": "build",
+  "lsp": {
+    "kotlin-lsp": {
+      "command": ["kotlin-lsp"],
+      "extensions": [".kt"],
+    },
+  },
+  "mcp": {
+    "intellij-idea": {
+      "type": "remote",
+      "url": "http://localhost:64342/sse",
+      "enabled": false,
+    },
+    "chrome-devtools": {
+      "type": "local",
+      "command": ["npx", "-y", "chrome-devtools-mcp@latest"],
+      "enabled": false,
+    },
+  },
+  "permission": {
+    "external_directory": {
+      "*": "deny",
+      "/tmp/**": "allow",
+      "/private/tmp/**": "allow",
+    },
+  },
+  "model": "github-copilot/claude-haiku-4.5",
+  "agent": {
+    "plan": {
+      "model": "github-copilot/claude-sonnet-4.5",
+      "variant": "high",
+    },
+    "ask": {
+      "model": "github-copilot/claude-sonnet-4.5",
+      "variant": "high",
+    },
+    "build": {
+      "model": "github-copilot/claude-sonnet-4.5",
+      "variant": "high",
+    },
+    "general": {
+      "model": "github-copilot/claude-haiku-4.5",
+    },
+    "explore": {
+      "model": "github-copilot/claude-haiku-4.5",
+    },
+  },
+}
